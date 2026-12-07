@@ -59,20 +59,20 @@ export default function VisualEditor() {
     style.id = 'visual-editor-styles'
     style.innerHTML = `
       body.visual-editor-on [data-editable-target="true"] {
-        outline: 1.5px dashed rgba(76, 38, 80, 0.4) !important;
+        outline: 1.5px dashed rgba(83, 27, 47, 0.4) !important;
         outline-offset: 2px !important;
         cursor: text !important;
         transition: outline 0.15s ease, background-color 0.15s ease !important;
       }
       body.visual-editor-on [data-editable-target="true"]:hover {
-        outline: 2px solid #4C2650 !important;
-        background-color: rgba(194, 178, 209, 0.15) !important;
+        outline: 2px solid #531B2F !important;
+        background-color: rgba(204, 173, 151, 0.18) !important;
         border-radius: 4px !important;
       }
       body.visual-editor-on [data-editable-target="true"]:focus {
-        outline: 2px solid #8E6998 !important;
-        background-color: rgba(255, 255, 255, 0.85) !important;
-        box-shadow: 0 0 0 4px rgba(142, 105, 152, 0.15) !important;
+        outline: 2px solid #804943 !important;
+        background-color: rgba(255, 255, 255, 0.9) !important;
+        box-shadow: 0 0 0 4px rgba(204, 162, 131, 0.25) !important;
         border-radius: 4px !important;
       }
     `
@@ -188,13 +188,13 @@ export default function VisualEditor() {
           <button
             type="button"
             onClick={() => setIsActive(true)}
-            className="group flex items-center gap-2 rounded-full border border-plum/20 bg-white/95 px-4 py-2.5 font-sans text-xs font-semibold text-plum shadow-lift backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-plum hover:bg-lavender-soft"
+            className="group flex items-center gap-2 rounded-full border border-wine/20 bg-white/95 px-4 py-2.5 font-sans text-xs font-semibold text-wine shadow-lift backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-wine hover:bg-hazelnut-soft"
             title="Clique para editar qualquer texto diretamente na tela"
           >
-            <Edit3 className="h-4 w-4 text-smoky transition-transform group-hover:scale-110" aria-hidden="true" />
+            <Edit3 className="h-4 w-4 text-terra transition-transform group-hover:scale-110" aria-hidden="true" />
             <span>Modo Edição</span>
             {editCount > 0 && (
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-lime text-[10px] font-bold text-plum-deep">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-caramel text-[10px] font-bold text-wine-deep">
                 {editCount}
               </span>
             )}
@@ -206,17 +206,17 @@ export default function VisualEditor() {
       {isActive && (
         <div
           id="visual-editor-toolbar"
-          className="fixed bottom-5 inset-x-4 z-[9999] mx-auto max-w-2xl rounded-2xl border border-plum/20 bg-white/95 p-3.5 shadow-2xl backdrop-blur-lg sm:p-4"
+          className="fixed bottom-5 inset-x-4 z-[9999] mx-auto max-w-2xl rounded-2xl border border-wine/20 bg-white/95 p-3.5 shadow-2xl backdrop-blur-lg sm:p-4"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             {/* Indicador de Status */}
             <div className="flex items-center gap-2.5">
               <span className="flex h-3 w-3 relative">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-pistachio opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-lime"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-caramel opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-terra"></span>
               </span>
               <div>
-                <p className="text-xs font-bold text-plum">
+                <p className="text-xs font-bold text-wine">
                   Modo Edição Ativo
                 </p>
                 <p className="text-[11px] text-ink-muted">
@@ -230,7 +230,7 @@ export default function VisualEditor() {
               <button
                 type="button"
                 onClick={handleCopyEdits}
-                className="inline-flex items-center gap-1.5 rounded-full border border-plum/20 bg-paper px-3 py-1.5 text-xs font-semibold text-plum transition-colors hover:bg-lavender-soft"
+                className="inline-flex items-center gap-1.5 rounded-full border border-wine/20 bg-paper px-3 py-1.5 text-xs font-semibold text-wine transition-colors hover:bg-hazelnut-soft"
                 title="Copiar todas as alterações feitas para colar no chat"
               >
                 <Copy className="h-3.5 w-3.5" aria-hidden="true" />
@@ -253,7 +253,7 @@ export default function VisualEditor() {
               <button
                 type="button"
                 onClick={() => setIsActive(false)}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-plum text-paper transition-colors hover:bg-plum-hover"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-wine text-white transition-colors hover:bg-wine-hover"
                 title="Sair do modo edição"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
@@ -263,8 +263,8 @@ export default function VisualEditor() {
 
           {/* Mensagem Toast */}
           {toastMessage && (
-            <div className="mt-2.5 flex items-center gap-1.5 rounded-lg bg-lime/40 px-3 py-1.5 text-xs font-semibold text-plum-deep">
-              <Check className="h-3.5 w-3.5 text-moss shrink-0" aria-hidden="true" />
+            <div className="mt-2.5 flex items-center gap-1.5 rounded-lg bg-hazelnut-soft px-3 py-1.5 text-xs font-semibold text-wine-deep">
+              <Check className="h-3.5 w-3.5 text-terra shrink-0" aria-hidden="true" />
               <span>{toastMessage}</span>
             </div>
           )}

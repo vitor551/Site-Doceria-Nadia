@@ -35,7 +35,7 @@ export default function Testimonials() {
             <Heart className="h-3 w-3" aria-hidden="true" />
             Prova Social &amp; Afeto
           </span>
-          <h2 className="mt-2.5 font-display text-section text-plum font-normal tracking-tight">
+          <h2 className="mt-2.5 font-display text-section text-wine font-normal tracking-tight">
             Momentos que Adoçamos
           </h2>
           <p className="mt-3.5 text-sm sm:text-base leading-relaxed text-ink-muted">
@@ -47,10 +47,10 @@ export default function Testimonials() {
           {testimonials.map((t) => (
             <div
               key={t.name}
-              className="flex flex-col justify-between rounded-2xl bg-white p-7 sm:p-8 shadow-soft ring-1 ring-plum/10"
+              className="flex flex-col justify-between rounded-2xl bg-white p-7 sm:p-8 shadow-soft ring-1 ring-wine/10"
             >
               <div>
-                <div className="flex items-center gap-1 text-moss" aria-label={`${t.rating} de 5 estrelas`}>
+                <div className="flex items-center gap-1 text-terra" aria-label={`${t.rating} de 5 estrelas`}>
                   {Array.from({ length: t.rating }).map((_, i) => (
                     <Star key={i} className="h-4 w-4 fill-current" aria-hidden="true" />
                   ))}
@@ -60,9 +60,9 @@ export default function Testimonials() {
                 </p>
               </div>
 
-              <div className="mt-6 border-t border-plum/10 pt-4">
+              <div className="mt-6 border-t border-wine/10 pt-4">
                 <p className="font-sans text-sm font-bold text-ink">{t.name}</p>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-moss">{t.occasion}</p>
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-terra">{t.occasion}</p>
               </div>
             </div>
           ))}

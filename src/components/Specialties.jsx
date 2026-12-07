@@ -1,4 +1,4 @@
-import { ArrowRight, Sparkles } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { whatsappLink } from '../data/site'
 import boloImg from '../assets/fotos/bolo-brigadeiro-laco.webp'
 import caixaImg from '../assets/fotos/caixa-brigadeiros-sortidos.webp'
@@ -42,19 +42,18 @@ const specialties = [
 
 export default function Specialties() {
   return (
-    <section id="catalogo" className="bg-chalk py-section">
+    <section id="catalogo" className="bg-hazelnut-soft py-section">
       <div className="container-site">
         {/* Cabeçalho da Seção */}
         <div className="mx-auto max-w-2xl text-center">
-          <span className="eyebrow inline-flex items-center gap-1.5">
-            <Sparkles className="h-3 w-3" aria-hidden="true" />
+          <span className="eyebrow">
             Menu Afetivo
           </span>
-          <h2 className="mt-2.5 font-display text-section text-plum font-normal tracking-tight">
+          <h2 className="mt-2.5 font-display text-section text-wine font-normal tracking-tight">
             Doces Especiais &amp; Criações Autorais
           </h2>
           <p className="mt-3.5 text-sm sm:text-base leading-relaxed text-ink-muted">
-            Cada doce é elaborado manualmente com ingredientes nobres, apresentados com nossa clássica assinatura estética e o carinho das receitas de família.
+            Chega mais: cada doce é preparado à mão com ingredientes nobres, sem pressa e com o carinho de quem recebe na própria cozinha.
           </p>
         </div>
 
@@ -63,7 +62,7 @@ export default function Specialties() {
           {specialties.map((item) => (
             <article
               key={item.id}
-              className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-plum/10 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift"
+              className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-soft ring-1 ring-wine/10 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift"
             >
               {/* Imagem do Produto com Tag */}
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-paper">
@@ -81,7 +80,7 @@ export default function Specialties() {
               {/* Corpo do Card */}
               <div className="flex flex-1 flex-col justify-between p-6">
                 <div>
-                  <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-moss">
+                  <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-terra">
                     {item.category}
                   </span>
                   <h3 className="mt-1.5 font-sans text-lg font-bold text-ink">
@@ -93,7 +92,7 @@ export default function Specialties() {
                 </div>
 
                 {/* Rodapé do Card com Rendimento e Ação */}
-                <div className="mt-6 flex items-center justify-between border-t border-plum/10 pt-4 text-xs">
+                <div className="mt-6 flex items-center justify-between border-t border-wine/10 pt-4 text-xs">
                   <span className="font-medium text-ink-muted">
                     {item.yieldInfo}
                   </span>
@@ -101,7 +100,7 @@ export default function Specialties() {
                     href={whatsappLink(`Olá! Gostaria de encomendar: ${item.name}`)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-semibold uppercase tracking-wider text-plum transition-colors hover:text-plum-hover"
+                    className="inline-flex items-center gap-1 font-semibold uppercase tracking-wider text-wine transition-colors hover:text-wine-hover"
                     aria-label={`Encomendar ${item.name} pelo WhatsApp`}
                   >
                     <span>Encomendar</span>

@@ -26,3 +26,6 @@ dist-ssr
 # Hostinger builds
 site_hostinger.zip
 site_hostinger/
+
+# Firebase
+.firebase/

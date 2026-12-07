@@ -2,20 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Tokens espelhados de DESIGN.md (v2) — usar via classes Tailwind sempre que possível */
+/* Tokens espelhados de DESIGN.md (v3 — Novo Branding Doce de Nádia) */
 :root {
-  --color-lavender: #C2B2D1;
-  --color-chalk: #F2F0EF;
-  --color-smoky: #8E6998;
-  --color-lime: #CFDFB3;
-  --color-plum: #4C2650;
-  --color-plum-deep: #2D1B31;
-  --color-paper: #FAF9F5;
-  --color-ink: #2D1B31;
-  --color-ink-muted: #6B5E70;
+  --color-wine: #531B2F;
+  --color-wine-hover: #3F1323;
+  --color-wine-deep: #2E0D19;
+  --color-terra: #804943;
+  --color-caramel: #CCA283;
+  --color-hazelnut: #CCAD97;
+  --color-hazelnut-soft: #F3EAE3;
+  --color-paper: #FAF6F2;
+  --color-ink: #33101D;
+  --color-ink-muted: #6E534F;
 
-  --font-display: 'Courgette', cursive;
-  --font-body: 'Open Sans', system-ui, sans-serif;
+  --font-display: Kugile, 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Raleway', system-ui, sans-serif;
 }
 
 @layer base {
@@ -30,11 +31,11 @@
   }
 
   ::selection {
-    @apply bg-lavender/50 text-plum-deep;
+    @apply bg-caramel/35 text-wine-deep;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-plum;
+    @apply outline-2 outline-offset-2 outline-wine;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -52,7 +53,7 @@
   }
 
   .eyebrow {
-    @apply font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-moss;
+    @apply font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-terra;
   }
 
   .btn {
@@ -62,15 +63,15 @@
   }
 
   .btn-primary {
-    @apply btn bg-plum text-paper shadow-soft hover:-translate-y-0.5 hover:bg-plum-hover hover:shadow-lift;
+    @apply btn bg-wine text-white shadow-soft hover:-translate-y-0.5 hover:bg-wine-hover hover:shadow-lift;
   }
 
   .btn-secondary {
-    @apply btn border border-plum/25 bg-white text-plum hover:border-plum hover:bg-lavender-soft;
+    @apply btn border border-wine/25 bg-white text-wine hover:border-wine hover:bg-hazelnut-soft;
   }
 
   .tag {
-    @apply inline-flex items-center rounded-full bg-lime px-3 py-1
-      font-sans text-[11px] font-semibold uppercase tracking-wider text-plum-deep;
+    @apply inline-flex items-center rounded-full border border-caramel/40 bg-hazelnut-soft px-3 py-1
+      font-sans text-[11px] font-semibold uppercase tracking-wider text-wine;
   }
 }

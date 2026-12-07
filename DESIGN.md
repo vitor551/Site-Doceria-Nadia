@@ -1,6 +1,6 @@
-# DESIGN.md — Doce de Nádia Design Tokens (v2)
+# DESIGN.md — Doce de Nádia Design Tokens (v3)
 
-> Derivado do `SKILL.md` v2: brand book oficial + protótipo `MODELO/prototipo-home.png`.
+> Derivado do `SKILL.md` v3 e do `branding/manual-da-marca.md` (novo branding oficial Doce de Nádia).
 > Fonte única da verdade para tokens visuais. Componentes usam **só** as classes Tailwind mapeadas aqui.
 
 ---
@@ -9,34 +9,32 @@
 
 ```css
 :root {
-  /* Oficiais — brand book */
-  --color-lavender:      #C2B2D1;  /* Pale Lavender */
-  --color-chalk:         #F2F0EF;  /* Chalk White */
-  --color-smoky:         #8E6998;  /* Smoky Purple */
-  --color-lime:          #CFDFB3;  /* Pastel Lime */
+  /* Oficiais — Novo Branding */
+  --color-wine:          #531B2F;  /* Vinho Cacau — CTAs, títulos, contrastes */
+  --color-terra:         #804943;  /* Terra Torrada — subtítulos, eyebrows, ícones */
+  --color-caramel:       #CCA283;  /* Caramelo — acentos sobre vinho, detalhes */
+  --color-hazelnut:      #CCAD97;  /* Avelã — superfícies e realces suaves */
 
-  /* Derivados — acessibilidade e protótipo */
-  --color-plum:          #4C2650;  /* Ameixa — ação, títulos */
-  --color-plum-hover:    #3B1C3F;
-  --color-plum-deep:     #2D1B31;  /* Footer */
-  --color-paper:         #FAF9F5;  /* Fundo principal */
-  --color-lime-soft:     #EDEFE1;  /* Faixa de citação */
-  --color-lavender-soft: #F3EEF4;  /* Barra de aviso */
-  --color-moss:          #536B3A;  /* Eyebrow / checks */
-  --color-ink:           #2D1B31;  /* Texto principal */
-  --color-ink-muted:     #6B5E70;  /* Texto secundário */
+  /* Derivados — Direção clara e acolhedora */
+  --color-wine-hover:    #3F1323;
+  --color-wine-deep:     #2E0D19;  /* Footer */
+  --color-paper:         #FAF6F2;  /* Fundo principal creme claro */
+  --color-hazelnut-soft: #F3EAE3;  /* Seções alternadas e TopBar */
+  --color-caramel-soft:  #E8D3C2;  /* Bordas e realces sutis */
+  --color-ink:           #33101D;  /* Texto principal */
+  --color-ink-muted:     #6E534F;  /* Texto secundário */
 }
 ```
 
 ### Contraste verificado (WCAG)
 | Combinação | Razão | Uso permitido |
 |---|---|---|
-| `plum` sobre `paper` | ≈ 12:1 | Qualquer texto |
-| `paper` sobre `plum` (botão) | ≈ 12:1 | Qualquer texto |
-| `ink-muted` sobre `chalk` | ≈ 5,3:1 | Texto de corpo |
-| `moss` sobre `paper` | ≈ 5,6:1 | Eyebrow pequeno |
-| `smoky` sobre `chalk` | ≈ 4,0:1 | Só texto ≥ 24px |
-| `plum-deep` sobre `lime` | ≈ 11:1 | Tags |
+| `wine` (`#531B2F`) sobre `paper` (`#FAF6F2`) | ≈ 12,3:1 | Qualquer texto |
+| `white` sobre `wine` (`#531B2F`) | ≈ 13,2:1 | Botões, Quote, Footer |
+| `ink` (`#33101D`) sobre `white` / `paper` | ≈ 14,9:1 | Texto principal |
+| `ink-muted` (`#6E534F`) sobre `hazelnut-soft` (`#F3EAE3`) | ≈ 5,9:1 | Texto de corpo |
+| `terra` (`#804943`) sobre `paper` (`#FAF6F2`) | ≈ 6,1:1 | Eyebrow, subtítulos, ícones |
+| `caramel` (`#CCA283`) sobre `wine` / `wine-deep` | ≥ 5,9:1 | Textos e ícones sobre fundo vinho |
 
 ---
 
@@ -44,8 +42,8 @@
 
 ```css
 :root {
-  --font-display: 'Courgette', cursive;      /* peso único 400 */
-  --font-body:    'Open Sans', sans-serif;   /* 400 · 500 · 600 · 700 */
+  --font-display: Kugile, 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'Raleway', system-ui, sans-serif;
 }
 ```
 
@@ -54,7 +52,7 @@
 | `text-hero` | `clamp(2.75rem, 2rem + 3.2vw, 4.5rem)` | H1 |
 | `text-section` | `clamp(2rem, 1.6rem + 1.8vw, 3rem)` | H2 |
 | `text-tagline` | `clamp(1.5rem, 1.3rem + 0.8vw, 2rem)` | Tagline / citação |
-| `text-xs` … `text-lg` | padrão Tailwind | Open Sans |
+| `text-xs` … `text-lg` | padrão Tailwind | Raleway |
 
 ---
 
@@ -65,15 +63,16 @@
 ## 4. Arredondamento
 | Token | Valor | Uso |
 |---|---|---|
-| `rounded-lg` | 8px | Tags retangulares, inputs |
-| `rounded-2xl` | 16px | Cards e fotos (como no brand book) |
-| `rounded-full` | 9999px | Botões, selos, monograma |
+| `rounded-xl` | 12px | Itens internos |
+| `rounded-2xl` | 16px | Cards e fotos |
+| `rounded-3xl` | 24px | Containers de destaque |
+| `rounded-full` | 9999px | Botões e tags |
 
 ## 5. Sombras
 | Token | Valor |
 |---|---|
-| `shadow-soft` | `0 8px 24px -8px rgba(76, 38, 80, 0.10)` |
-| `shadow-lift` | `0 16px 36px -12px rgba(76, 38, 80, 0.18)` |
+| `shadow-soft` | `0 8px 24px -8px rgba(83, 27, 47, 0.08)` |
+| `shadow-lift` | `0 16px 36px -12px rgba(83, 27, 47, 0.16)` |
 
 ---
 
@@ -81,13 +80,13 @@
 
 | Seção | Classe | Títulos |
 |---|---|---|
-| TopBar | `bg-lavender-soft` | `text-plum` |
-| Header | `bg-white/90 backdrop-blur-md` | `text-plum` |
-| Hero | `bg-paper` (banner `bg-lime`) | `text-plum` |
-| Specialties | `bg-chalk` | `text-plum` |
-| About | `bg-paper` | `text-plum` |
-| Occasions | `bg-white` | `text-plum` |
-| Quote | `bg-lime-soft` | `text-smoky` |
-| Testimonials *(reservada)* | `bg-paper` | `text-plum` |
-| HowToOrder | `bg-chalk` (card `bg-white`) | `text-plum` |
-| Footer | `bg-plum-deep text-paper/80` | `text-paper` |
+| TopBar | `bg-hazelnut-soft` | `text-wine` |
+| Header | `bg-white/95 backdrop-blur-md` | `text-wine` |
+| Hero | `bg-paper` | `text-wine` |
+| Specialties | `bg-hazelnut-soft` | `text-wine` |
+| About (Nossa História & Pilares) | `bg-paper` | `text-wine` |
+| Occasions | `bg-white` | `text-wine` |
+| Quote | `bg-wine text-white` | `text-white` (autor `text-caramel`) |
+| Testimonials *(reservada)* | `bg-paper` | `text-wine` |
+| HowToOrder | `bg-hazelnut-soft` (card `bg-white`) | `text-wine` |
+| Footer | `bg-wine-deep text-white/85` | `text-white` (rótulos `text-caramel`) |

@@ -27,8 +27,8 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b bg-white/90 backdrop-blur-md transition-shadow duration-300 ${
-        scrolled ? 'border-plum/10 shadow-soft' : 'border-transparent'
+      className={`sticky top-0 z-50 border-b bg-white/95 backdrop-blur-md transition-shadow duration-300 ${
+        scrolled ? 'border-wine/10 shadow-soft' : 'border-transparent'
       }`}
     >
       <div className="container-site flex h-[72px] items-center justify-between gap-6">
@@ -42,7 +42,7 @@ export default function Header() {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="relative py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-muted transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-plum after:transition-transform hover:text-plum hover:after:scale-x-100"
+                  className="relative py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-muted transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-wine after:transition-transform hover:text-wine hover:after:scale-x-100"
                 >
                   {link.label}
                 </a>
@@ -67,7 +67,7 @@ export default function Header() {
             aria-expanded={open}
             aria-controls="menu-mobile"
             aria-label={open ? 'Fechar menu' : 'Abrir menu'}
-            className="flex h-11 w-11 items-center justify-center rounded-full text-plum transition-colors hover:bg-lavender-soft lg:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-wine transition-colors hover:bg-hazelnut-soft lg:hidden"
           >
             {open ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
           </button>
@@ -77,7 +77,7 @@ export default function Header() {
       {/* Menu mobile */}
       <div
         id="menu-mobile"
-        className={`overflow-hidden border-t border-plum/10 bg-white transition-[max-height,opacity] duration-300 ease-out lg:hidden ${
+        className={`overflow-hidden border-t border-wine/10 bg-white transition-[max-height,opacity] duration-300 ease-out lg:hidden ${
           open ? 'max-h-[calc(100dvh-72px)] opacity-100' : 'pointer-events-none max-h-0 opacity-0'
         }`}
       >
@@ -89,7 +89,7 @@ export default function Header() {
                   href={link.href}
                   onClick={() => setOpen(false)}
                   tabIndex={open ? 0 : -1}
-                  className="flex min-h-[48px] items-center border-b border-plum/5 text-sm font-semibold uppercase tracking-[0.14em] text-ink-muted hover:text-plum"
+                  className="flex min-h-[48px] items-center border-b border-wine/5 text-sm font-semibold uppercase tracking-[0.14em] text-ink-muted hover:text-wine"
                 >
                   {link.label}
                 </a>
